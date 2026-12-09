@@ -8,11 +8,11 @@ h1{font-size:1.2rem;margin:14px 0 4px}#c{margin:0 0 10px;color:#ff4f9a;font-weig
 #g{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;padding:8px;max-width:520px;margin:auto}
 .o{aspect-ratio:1;border:2px solid #ff4f9a;border-radius:50%;background:#fff;padding:0;-webkit-tap-highlight-color:transparent}
 .o.on{background:url(jack.jpg) center/cover;border-color:#ff4f9a}
-</style></head><body><h1>Avancement</h1><div id="c"></div><div id="g"></div>
+</style></head><body><h1>On laissera bébé dans un coin</h1><div id="c"></div><div id="g"></div>
 <script>
 const K='cercles150',N=120,g=document.getElementById('g'),c=document.getElementById('c');
 let s=JSON.parse(localStorage.getItem(K)||'[]');
-function maj(){c.textContent=s.filter(Boolean).length+' / '+N}
+function maj(){c.textContent='Avancement : '+s.filter(Boolean).length+' / '+N}
 for(let i=0;i<N;i++){const b=document.createElement('button');b.className='o'+(s[i]?' on':'');
 b.onclick=()=>{s[i]=!s[i];b.classList.toggle('on',s[i]);localStorage.setItem(K,JSON.stringify(s));maj()};g.appendChild(b)}
 maj();if('serviceWorker'in navigator){let r=0;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!r){r=1;location.reload()}});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(g=>g.update())}
