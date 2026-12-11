@@ -4,15 +4,26 @@
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>Avancement</title>
 <style>
 html,body{height:100%;overflow:hidden}body{margin:0;display:flex;flex-direction:column;height:100dvh;font-family:system-ui,sans-serif;background:#fff;color:#333;text-align:center}
-h1{font-size:1.1rem;margin:10px 0 2px}#c{margin:0 0 6px;color:#ff4f9a;font-weight:600}
+h1{font-size:1.1rem;margin:10px 0 2px}#c{margin:0 0 2px;color:#ff4f9a;font-weight:600}
+#r{margin:0 0 6px;font-size:.8rem;color:#8a8a8a;line-height:1.25;padding:0 8px}#r b{color:#ff4f9a;font-weight:600}
 #g{flex:1;display:grid;justify-content:center;align-content:space-evenly;padding:4px;min-height:0}
 .o{width:var(--d);height:var(--d);border:2px solid #ff4f9a;border-radius:50%;background:#fff;padding:0;-webkit-tap-highlight-color:transparent}
 .o.on{background:url(jack.png) center/contain no-repeat;border-color:transparent;transform:scale(1.25)}
-</style></head><body><h1>On laissera bébé dans un coin</h1><div id="c"></div><div id="g"></div>
+</style></head><body><h1>On laissera bébé dans un coin</h1><div id="c"></div><div id="r"></div><div id="g"></div>
 <script>
-const K='cercles150',N=120,g=document.getElementById('g'),c=document.getElementById('c');
+const K='cercles150',N=120,EX=[15,16,18],KA='cerclesAuj',g=document.getElementById('g'),c=document.getElementById('c'),r=document.getElementById('r');
 let s=JSON.parse(localStorage.getItem(K)||'[]');
-function maj(){c.textContent='Avancement : '+s.filter(Boolean).length+' / '+N}
+let auj=localStorage.getItem(KA)==='1';
+function jours(){const t=new Date(),an=t.getMonth()<=2?t.getFullYear()-1:t.getFullYear(),fin=new Date(an,11,31);
+let d=new Date(t.getFullYear(),t.getMonth(),t.getDate()+(auj?0:1)),n=0;
+while(d<=fin){if(!(d.getMonth()===11&&EX.indexOf(d.getDate())>=0))n++;d.setDate(d.getDate()+1)}return n}
+function ratio(){const reste=N-s.filter(Boolean).length,n=jours();
+if(reste<=0){r.innerHTML='<b>Terminé</b> — les 120 pages sont là';return}
+if(n<=0){r.innerHTML='<b>Échéance passée</b> — reste '+reste+' pages';return}
+const p=(reste/n).toFixed(1).replace('.',',');
+r.innerHTML='Reste <b>'+reste+' pages</b> en <b>'+n+' jours</b> → <b>'+p+' pages/jour</b> <span style="opacity:.6">('+(auj?'auj. inclus':'dès demain')+')</span>'}
+r.onclick=()=>{auj=!auj;localStorage.setItem(KA,auj?'1':'0');ratio()};
+function maj(){c.textContent='Avancement : '+s.filter(Boolean).length+' / '+N;ratio()}
 for(let i=0;i<N;i++){const b=document.createElement('button');b.className='o'+(s[i]?' on':'');
 b.onclick=()=>{s[i]=!s[i];b.classList.toggle('on',s[i]);localStorage.setItem(K,JSON.stringify(s));maj()};g.appendChild(b)}
 function taille(){const W=g.clientWidth-8,H=g.clientHeight-8;let best=0,bc=1;
